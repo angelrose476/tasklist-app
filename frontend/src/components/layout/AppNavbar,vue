@@ -19,13 +19,11 @@ const tasks = useTaskStore()
   <!-- ======================================
        NAVBAR CONTAINER
   ======================================= -->
-
   <header class="navbar">
 
     <!-- ======================================
          SEARCH SECTION
     ======================================= -->
-
     <label class="search">
       <AppIcon name="search" :size="16" />
 
@@ -41,7 +39,6 @@ const tasks = useTaskStore()
     <!-- ======================================
          NAVBAR RIGHT SECTION
     ======================================= -->
-
     <div class="navbar-right">
 
       <!-- Notification Button -->
@@ -74,12 +71,10 @@ const tasks = useTaskStore()
 <!-- ==========================================
      COMPONENT STYLES
 =========================================== -->
-
 <style scoped>
 /* ==========================================
    NAVBAR CONTAINER
 =========================================== */
-
 .navbar {
   display: flex;
   align-items: center;
@@ -96,7 +91,6 @@ const tasks = useTaskStore()
 /* ==========================================
    SEARCH SECTION
 =========================================== */
-
 .search {
   display: flex;
   align-items: center;
@@ -126,7 +120,6 @@ const tasks = useTaskStore()
 /* ==========================================
    NAVBAR RIGHT SECTION
 =========================================== */
-
 .navbar-right {
   display: flex;
   align-items: center;
@@ -136,7 +129,6 @@ const tasks = useTaskStore()
 /* ==========================================
    NOTIFICATION BUTTON
 =========================================== */
-
 .icon-btn {
   display: grid;
   place-items: center;
@@ -161,7 +153,6 @@ const tasks = useTaskStore()
 /* ==========================================
    USER PROFILE
 =========================================== */
-
 .user {
   display: flex;
   align-items: center;
@@ -196,7 +187,6 @@ const tasks = useTaskStore()
 /* ==========================================
    RESPONSIVE DESIGN
 =========================================== */
-
 @media (max-width: 600px) {
   .navbar {
     gap: 10px;
