@@ -1,11 +1,46 @@
-<script setup></script>
+
+<script setup>
+// ==========================================
+// IMPORTS
+// ==========================================
+import { computed } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
+
+import AppLayout from '@/components/layout/AppLayout.vue'
+
+// ==========================================
+// ROUTER INITIALIZATION
+// ==========================================
+const route = useRoute()
+
+// ==========================================
+// LAYOUT CONFIGURATION
+// ==========================================
+
+// Pages with meta.layout = 'app' will use
+// the sidebar and navbar from AppLayout.
+//
+// Login and Register pages will use
+// their own authentication layouts.
+
+const usesAppLayout = computed(() => {
+  return route.meta.layout === 'app'
+})
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <!-- ======================================
+       APPLICATION LAYOUT
+  ======================================= -->
+
+  <AppLayout v-if="usesAppLayout">
+    <RouterView />
+  </AppLayout>
+
+  <!-- ======================================
+       AUTHENTICATION / GUEST LAYOUT
+  ======================================= -->
+
+  <RouterView v-else />
 </template>
 
-<style scoped></style>
