@@ -10,7 +10,7 @@ import BrandLogo from '@/components/layout/BrandLogo.vue'
         <h1 class="hero-title">A clear plan.<br />A better day.</h1>
         <p class="hero-text">
           Organize the work that matters, keep progress visible, and make each day feel more
-          manageable.
+          manageable
         </p>
         <div class="focus-card">
           <p class="focus-label">TODAY'S FOCUS</p>
