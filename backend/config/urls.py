@@ -24,5 +24,7 @@ urlpatterns = [
     path('api/', include('accounts.urls')),
     # Task management APIs
     path('api/tasks/', include('tasks.urls')),
+    path('api/auth/', include('accounts.urls')),
+    path('api/', include('tasks.urls')),
 ]
 
