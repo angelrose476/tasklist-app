@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate
 from .helpers import (
     validate_email,
     validate_password,
+    validate_password_match,
     validated_password_match,
     create_user,
 )
@@ -35,8 +36,12 @@ class RegisterSerializer(serializers.ModelSerializer):
         password_validation.validate_password(value)
         return value
     def validate(self, attrs):
-        if attrs['password'] != attrs['password2']:
-            raise serializers.ValidationError({'password2': 'Passwords do not match.'})
+        validate_password_match(
+           attrs['password'],
+           attrs['password2']
+        )
+        raise serializers.ValidationError({'password2': 'Passwords do not match.'}
+        )
         return attrs
     def create(self, validated_data):
         validated_data.pop('password2')
@@ -48,7 +53,14 @@ class UserSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'first_name', 'last_name', 'full_name']
+        fields = [
+            'id', 
+            'username', 
+            'email', 
+            'first_name', 
+            'last_name', 
+            'full_name'
+        ]
     def get_full_name(self, obj):
         return obj.get_full_name() or obj.username
 
