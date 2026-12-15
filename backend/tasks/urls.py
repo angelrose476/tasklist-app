@@ -1,4 +1,8 @@
-from django.urls import path
 
+from rest_framework.routers import SimpleRouter
+from .views import TaskViewSet
 
-urlpatterns = []
+router = SimpleRouter()
+router.register('tasks', TaskViewSet, basename='task')
+
+urlpatterns = router.urls
