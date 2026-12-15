@@ -2,13 +2,26 @@ from django.contrib.auth import get_user_model, password_validation
 from rest_framework import serializers
 from django.contrib.auth import authenticate
 
+from .helpers import (
+    validate_email,
+    validate_password,
+    validated_password_match,
+    create_user,
+)
+
 User = get_user_model()
 
 class RegisterSerializer(serializers.ModelSerializer):
     """Checks the registration form and creates the user with a hashed password."""
     email = serializers.EmailField(required=True)
-    password = serializers.CharField(write_only=True, style={'input_type': 'password'})
-    password2 = serializers.CharField(write_only=True, style={'input_type': 'password'})
+    password = serializers.CharField(
+        write_only=True, 
+        style={'input_type': 'password'}
+    )
+    password2 = serializers.CharField(
+        write_only=True, 
+        style={'input_type': 'password'}
+    )
 
     class Meta:
         model = User

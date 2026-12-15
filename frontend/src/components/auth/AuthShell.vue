@@ -1,4 +1,3 @@
-
 <script setup>
 import BrandLogo from '@/components/layout/BrandLogo.vue'
 </script>
