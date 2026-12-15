@@ -20,8 +20,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Authentication APIs
-    path('api/auth/', include('accounts.urls')),
-    # Task management APIs
-    path('api/tasks/', include('tasks.urls')),
+    path('api/auth/', include('accounts.urls')),   # → /api/auth/register/
+    path('auth/', include('accounts.urls')),       # → /auth/register/
+    path('api/accounts/', include('accounts.urls')),
 ]
