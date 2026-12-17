@@ -34,10 +34,9 @@ import BrandLogo from '@/components/layout/BrandLogo.vue'
   place-items: center;
   min-height: 100vh;
   padding: 24px;
-  /* To use the photo from the design, save it as src/assets/auth-bg.jpg and use:
-  background: linear-gradient(rgba(6, 63, 43, 0.35), rgba(6, 63, 43, 0.55)),
-    url('@/assets/auth-bg.jpg') center / cover; */
-  background: linear-gradient(135deg, #0a3d2b 0%, #1f6b4a 55%, #4c8f5f 100%);
+  background:
+    linear-gradient(rgba(6, 35, 25, 0.3), rgba(6, 35, 25, 0.38)),
+    url('@/assets/auth-background.svg') center / cover no-repeat;
 }
 
 .auth-card {
