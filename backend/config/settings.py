@@ -1,3 +1,9 @@
+"""
+Django settings for the TaskList project.
+Owner: Member 1 (backend/auth). Every value that differs between computers
+(passwords, database name, allowed websites) comes from the untracked .env file.
+"""
+
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -6,18 +12,34 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Reads backend/.env if it exists. The .env file is never committed to Git.
+# Reads backend/.env if it exists.
+# The .env file is never committed to Git.
 load_dotenv(BASE_DIR / '.env')
+
 
 def env_list(name, default=''):
     """Turn 'a,b,c' from the environment into ['a', 'b', 'c']."""
-    return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
+    return [
+        item.strip()
+        for item in os.getenv(name, default).split(',')
+        if item.strip()
+    ]
 
-SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-only-change-me')
+
+SECRET_KEY = os.getenv(
+    'SECRET_KEY',
+    'django-insecure-dev-only-change-me'
+)
+
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', '127.0.0.1,localhost')
+
+ALLOWED_HOSTS = env_list(
+    'ALLOWED_HOSTS',
+    '127.0.0.1,localhost'
+)
 
 # --- Applications -----------------------------------------------------------
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -25,27 +47,32 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     # Third-party packages
-    'rest_framework', # the API toolkit
-    'corsheaders', # lets the Vue site (port 5173) call this API (port 8000)
+    'rest_framework',
+    'corsheaders',
+
     # Our own apps
-    'accounts', # register, login, who am I
-    'tasks', # the Task model and CRUD API
+    'accounts',
+    'tasks',
 ]
 
+# --- Middleware -------------------------------------------------------------
+
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware', # must stay first
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
+
+# --- Templates --------------------------------------------------------------
 
 TEMPLATES = [
     {
@@ -65,7 +92,10 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # --- Database ---------------------------------------------------------------
-# PostgreSQL when DB_NAME is set in .env, otherwise a local SQLite file.
+
+# PostgreSQL when DB_NAME is set in .env,
+# otherwise use a local SQLite database.
+
 if os.getenv('DB_NAME'):
     DATABASES = {
         'default': {
@@ -86,42 +116,57 @@ else:
     }
 
 # --- Passwords --------------------------------------------------------------
+
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
 ]
 
 # --- Internationalization ---------------------------------------------------
+
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Asia/Manila'
+
 USE_I18N = True
+
 USE_TZ = True
 
+# --- Static Files -----------------------------------------------------------
+
 STATIC_URL = 'static/'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # --- Django REST Framework + JWT -------------------------------------------
+
 REST_FRAMEWORK = {
-    # Every request is checked for "Authorization: Bearer <access token>".
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
-    # Every endpoint needs a logged-in user, unless a view says otherwise.
+
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
 }
 
 SIMPLE_JWT = {
-    # The default access token lives only 5 minutes. A longer life is easier
-    # while learning; the frontend also refreshes it automatically.
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
 
 # --- CORS -------------------------------------------------------------------
+
 CORS_ALLOWED_ORIGINS = env_list(
     'CORS_ALLOWED_ORIGINS',
     'http://localhost:5173,http://127.0.0.1:5173',
