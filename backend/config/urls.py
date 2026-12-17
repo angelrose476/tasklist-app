@@ -1,27 +1,29 @@
-"""
-Root URL map. Owner: Member 1.
-
- /api/register/
- /api/login/
- /api/token/refresh/
- /api/me/
-    -> accounts/urls.py
-
- /api/tasks/
- /api/tasks/<id>/
-    -> tasks/urls.py
-"""
 
 from django.contrib import admin
 from django.urls import include, path
+from django.http import JsonResponse
+
+
+# Homepage
+def home(request):
+    return JsonResponse({
+        'message': 'Welcome to TaskList API!',
+        'status': 'success',
+        'endpoints': {
+            'admin': '/admin/',
+            'register': '/api/register/',
+            'login': '/api/login/',
+            'token_refresh': '/api/token/refresh/',
+            'profile': '/api/me/',
+            'tasks': '/api/tasks/',
+        }
+    })
+
 
 urlpatterns = [
-    # Django Admin
+    # Homepage
+    path('', home, name='home'),
     path('admin/', admin.site.urls),
-
-    # Accounts API: Register, Login, Token Refresh, and User Profile
     path('api/', include('accounts.urls')),
-
-    # Tasks API: Task CRUD
     path('api/', include('tasks.urls')),
 ]
