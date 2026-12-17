@@ -1,40 +1,32 @@
-
-from rest_framework import generics, permissions
+from rest_framework import permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
 
+from .helpers import serializer_response
 from .serializers import RegisterSerializer, UserSerializer
 
+class RegisterView(APIView):
+    """POST /api/register/ - create an account. Public."""
 
-class RegisterView(generics.CreateAPIView):
-    """
-    POST /api/register/
-    Create a new account. Public endpoint.
-    """
-
-    serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
-
-    # Prevent old or expired browser tokens from blocking registration.
     authentication_classes = []
 
-
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        return serializer_response(
+            serializer,
+            success_status=201
+        )
+    
 class LoginView(TokenObtainPairView):
-    """
-    POST /api/login/
-    Returns access and refresh JWT tokens.
-    """
-
+    """POST /api/login/ - returns access and refresh tokens."""
+    
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
-
 
 class MeView(APIView):
-    """
-    GET /api/me/
-    Returns the logged-in user's information.
-    """
+    """GET /api/me/ - return the logged-in user's details."""
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
