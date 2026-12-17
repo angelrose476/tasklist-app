@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
 from .serializers import RegisterSerializer, UserSerializer
+
 class RegisterView(generics.CreateAPIView):
     """POST /api/register/ - create an account. Public."""
     serializer_class = RegisterSerializer
@@ -16,5 +17,8 @@ class LoginView(TokenObtainPairView):
     authentication_classes = []
 class MeView(APIView):
     """GET /api/me/ - the logged-in user (the frontend shows the name in the navbar)."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    
     def get(self, request):
         return Response(UserSerializer(request.user).data)
