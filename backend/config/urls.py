@@ -23,4 +23,5 @@ urlpatterns = [
     path('api/auth/', include('accounts.urls')),   # → /api/auth/register/
     path('auth/', include('accounts.urls')),       # → /auth/register/
     path('api/accounts/', include('accounts.urls')),
+    path('api/', include('tasks.urls')),
 ]
