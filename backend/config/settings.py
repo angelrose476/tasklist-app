@@ -146,14 +146,12 @@ MAILERS = {
     },
 }
 REST_FRAMEWORK = {
-    # Every request is checked for "Authorization: Bearer <access token>".
-    'DEFAULT_AUTHENTICATION_CLASSES': [
+    'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ],
-    # Every endpoint needs a logged-in user, unless a view says otherwise.
-    'DEFAULT_PERMISSION_CLASSES': [
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
-    ],
+    ),
 }
 SIMPLE_JWT = {
     # The default access token lives only 5 minutes. A longer life is easier
