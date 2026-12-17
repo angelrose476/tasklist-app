@@ -11,6 +11,24 @@ from .helpers import (
 
 User = get_user_model()
 
+from django.contrib.auth import authenticate
+from rest_framework import serializers
+from rest_framework.exceptions import AuthenticationFailed
+
+
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+
+    def validate(self, attrs):
+        user = authenticate(
+            username=attrs["username"],
+            password=attrs["password"],
+        )
+        if not user:
+            raise AuthenticationFailed("Invalid username or password.")
+        attrs["user"] = user
+        return attrs
 
 class RegisterSerializer(serializers.ModelSerializer):
     """Checks registration data and creates a user."""
