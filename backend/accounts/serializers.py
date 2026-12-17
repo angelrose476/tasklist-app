@@ -1,4 +1,5 @@
-from django.contrib.auth.models import User
+
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from .helpers import (
@@ -8,6 +9,8 @@ from .helpers import (
     validate_password_strength,
     validate_unique_email,
 )
+
+User = get_user_model()
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -37,7 +40,14 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'first_name', 'last_name', 'full_name']
+        fields = [
+            'id',
+            'username',
+            'email',
+            'first_name',
+            'last_name',
+            'full_name',
+        ]
 
     def get_full_name(self, obj):
         return get_display_name(obj)

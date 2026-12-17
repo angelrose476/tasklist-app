@@ -22,7 +22,7 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 // These endpoints are public: never attach a token and never try to refresh for them.
-const PUBLIC_URLS = ['login/', 'register/', 'token/refresh/']
+const PUBLIC_URLS = ['auth/login/', 'auth/register/', 'auth/token/refresh/'] // CHANGED
 const isPublic = (url = '') => PUBLIC_URLS.some((path) => url.startsWith(path))
 // 1) Add "Authorization: Bearer <token>" to every protected request.
 api.interceptors.request.use((config) => {
@@ -38,7 +38,7 @@ async function refreshAccessToken() {
   const refresh = tokenStorage.getRefresh()
   if (!refresh) throw new Error('No refresh token')
   // A plain axios call, so this request does not pass through our own interceptors.
-  const response = await axios.post(`${API_BASE_URL}token/refresh/`, { refresh })
+  const response = await axios.post(`${API_BASE_URL}auth/token/refresh/`, { refresh }) // CHANGED
   tokenStorage.set(response.data.access, response.data.refresh)
   return response.data.access
 }

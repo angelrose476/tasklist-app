@@ -1,11 +1,15 @@
-from django.contrib.auth import password_validation
-from django.contrib.auth.models import User
+
+from django.contrib.auth import get_user_model, password_validation
 from rest_framework import serializers
+
+User = get_user_model()
 
 
 def validate_unique_email(value):
     if User.objects.filter(email__iexact=value).exists():
-        raise serializers.ValidationError('An account with this email already exists.')
+        raise serializers.ValidationError(
+            'An account with this email already exists.'
+        )
     return value
 
 
@@ -16,7 +20,9 @@ def validate_password_strength(value):
 
 def validate_password_match(attrs):
     if attrs['password'] != attrs['password2']:
-        raise serializers.ValidationError({'password2': 'Passwords do not match.'})
+        raise serializers.ValidationError({
+            'password2': 'Passwords do not match.'
+        })
     return attrs
 
 
